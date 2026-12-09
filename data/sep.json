@@ -1,0 +1,26 @@
+[
+ {
+  "cut": "16.10 до правок",
+  "report": "122034",
+  "ls": 1997,
+  "flags": 351,
+  "late": 3,
+  "saldo_flagged_mln": 4742.7
+ },
+ {
+  "cut": "19.10",
+  "report": "202126",
+  "ls": 1950,
+  "flags": 303,
+  "late": 17,
+  "saldo_flagged_mln": 4740.04
+ },
+ {
+  "cut": "23.10",
+  "report": "194629",
+  "ls": 1905,
+  "flags": 244,
+  "late": 18,
+  "saldo_flagged_mln": 3685.14
+ }
+]

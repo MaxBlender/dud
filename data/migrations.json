@@ -1,0 +1,37 @@
+[
+ {
+  "ls": "ЛС 1",
+  "payments": 6,
+  "pool_rub": 9711538.34
+ },
+ {
+  "ls": "ЛС 2",
+  "payments": 12,
+  "pool_rub": 6348022.26
+ },
+ {
+  "ls": "ЛС 3",
+  "payments": 20,
+  "pool_rub": 3555957.08
+ },
+ {
+  "ls": "ЛС 4",
+  "payments": 4,
+  "pool_rub": 372045.41
+ },
+ {
+  "ls": "ЛС 5",
+  "payments": 25,
+  "pool_rub": 20854637.1
+ },
+ {
+  "ls": "ЛС 6",
+  "payments": 16,
+  "pool_rub": 1378256.6
+ },
+ {
+  "ls": "ЛС 7",
+  "payments": 3,
+  "pool_rub": 279109.6
+ }
+]

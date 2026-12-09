@@ -1,0 +1,28 @@
+[
+ {
+  "flags_total_removed": 114,
+  "flags_sep_before": 351,
+  "flags_sep_after": 244,
+  "flags_sep_removed": 107,
+  "saldo_sep_removed_mln": 1057.56,
+  "flags_nov_before": 14,
+  "flags_nov_after": 7,
+  "flags_nov_removed": 7,
+  "saldo_nov_before": 2076839.12,
+  "saldo_nov_removed": 2040804.59,
+  "mismatch_nov_before": 1643464.55,
+  "mismatch_nov_removed": 1584086.67,
+  "mismatch_nov_left": 59377.88,
+  "payments_rebuilt": 86,
+  "payments_remnant_distributed": 12,
+  "remnant_distributed_rub": 3219681.77,
+  "pool_rub": 42499566.39,
+  "type100_restored": 0,
+  "fragments_cleaned": 0,
+  "fragments_total_rub": 3990924.71,
+  "code_added": 1417,
+  "code_deleted": 310,
+  "chats": 8,
+  "messages": 2658
+ }
+]

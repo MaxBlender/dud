@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт по ДЗ. Итоги работ</title>
+<style>
+  :root { color-scheme: light dark;
+    --color-fg:#1f2328; --color-fg-muted:#59636e; --color-bg:#ffffff; --color-panel:#f6f8fa; --color-border-line:#d1d9e0;
+    --color-ok:#1a7f37; --color-warn:#9a6700; --color-bad:#cf222e; --accent:#0969da;
+    --font-anthropic-sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-anthropic-serif: Georgia,"Times New Roman",serif;
+    --cds-font-size-caption:12px; --cds-font-size-body:14px; --cds-font-size-heading:18px; --cds-font-size-title:32px; --cds-font-weight-medium:600;
+    --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:12px; --cds-gap-lg:16px; --cds-gap-xl:28px;
+    --cds-pad-lg:16px; --cds-radius:8px;
+    --cds-chart-axis:#8c959f; --cds-text-secondary:#59636e; --cds-surface-popover:#fff; --cds-border:#d1d9e0; --cds-shadow-popover:0 4px 12px rgba(0,0,0,.15); }
+  @media (prefers-color-scheme: dark) { :root {
+    --color-fg:#e6edf3; --color-fg-muted:#9198a1; --color-bg:#0d1117; --color-panel:#151b23; --color-border-line:#30363d;
+    --color-ok:#3fb950; --color-warn:#d29922; --color-bad:#f85149; --accent:#4493f8;
+    --cds-chart-axis:#6e7681; --cds-text-secondary:#9198a1; --cds-surface-popover:#151b23; --cds-border:#30363d; } }
+  body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; }
+  #dash-root { padding: 24px max(16px, env(safe-area-inset-left, 0px)); }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+  .rep { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1080px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .rep h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .rep h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+  .rep .lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: var(--cds-gap-sm) 0 0; max-width: 62ch; color: var(--color-fg); }
+  .rep .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .rep .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+  .rep .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .rep .card .k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; }
+  .rep .card .v { font-family: var(--font-anthropic-serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .rep .card .n { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.4; }
+  .rep .card .n b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+  .rep .wrap { overflow-x: auto; }
+  .rep table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .rep th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rep td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .rep th.num, .rep td.num { text-align: right; white-space: nowrap; }
+  .rep .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rep .chip.ok { color: var(--color-ok); border-color: var(--color-ok); }
+  .rep .chip.warn { color: var(--color-warn); border-color: var(--color-warn); }
+  .rep .chip.muted { color: var(--color-fg-muted); }
+  .rep .chart { position: relative; min-height: 220px; }
+  .rep .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+  .rep .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 70ch; line-height: 1.5; }
+  .rep details { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rep summary { cursor: pointer; }
+  .rep .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); color: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); padding: 4px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; }
+  .rep svg text { fill: var(--cds-text-secondary); font-size: 12px; }
+  .rep svg .val { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+</style>
+
+<main class="rep" id="top">
+  <header>
+    <h1 id="title">Отчёт по ДЗ. Итоги работ</h1>
+    <p class="lede" id="lede">За два среза отчёта убрано <b data-draw="kpi" data-source="kpi" data-field="flags_total_removed" data-row="0">—</b> флагов расхождения баланса: <b data-draw="kpi" data-source="kpi" data-field="flags_sep_removed" data-row="0">—</b> на срезе 30.09 после правок кода и <b data-draw="kpi" data-source="kpi" data-field="flags_nov_removed" data-row="0">—</b> из 14 на срезе 30.11 после пересчёта платежей.</p>
+    <p class="sub">Расхождение баланса (BALANCE_MISMATCH): сальдо ДЗ в отчёте не равно долгу по балансу последнего счёта ЛС. Срезы разных дат и данных, поэтому их числа складываются только условно.</p>
+  </header>
+
+  <section id="numbers">
+    <h2 id="h-numbers">Главные цифры</h2>
+    <div class="grid">
+      <div class="card"><span class="k">Флагов убрано, срез 30.09</span><span class="v" data-draw="kpi" data-source="kpi" data-field="flags_sep_removed" data-row="0">—</span><span class="n">с <b data-draw="kpi" data-source="kpi" data-field="flags_sep_before" data-row="0">—</b> до <b data-draw="kpi" data-source="kpi" data-field="flags_sep_after" data-row="0">—</b>, сальдо флагов минус <b data-draw="kpi" data-source="kpi" data-field="saldo_sep_removed_mln" data-row="0" data-fmt="mln">—</b> млн ₽</span></div>
+      <div class="card"><span class="k">Флагов убрано, срез 30.11</span><span class="v" data-draw="kpi" data-source="kpi" data-field="flags_nov_removed" data-row="0">—</span><span class="n">с <b data-draw="kpi" data-source="kpi" data-field="flags_nov_before" data-row="0">—</b> до <b data-draw="kpi" data-source="kpi" data-field="flags_nov_after" data-row="0">—</b> (из 1 371 ЛС)</span></div>
+      <div class="card"><span class="k">Расхождение с балансом убрано</span><span class="v" data-draw="kpi" data-source="kpi" data-field="mismatch_nov_removed" data-row="0" data-fmt="rub">—</span><span class="n">было <b data-draw="kpi" data-source="kpi" data-field="mismatch_nov_before" data-row="0" data-fmt="rub">—</b>, осталось <b data-draw="kpi" data-source="kpi" data-field="mismatch_nov_left" data-row="0" data-fmt="rub">—</b></span></div>
+      <div class="card"><span class="k">Платежей пересобрано</span><span class="v" data-draw="kpi" data-source="kpi" data-field="payments_rebuilt" data-row="0">—</span><span class="n">пул <b data-draw="kpi" data-source="kpi" data-field="pool_rub" data-row="0" data-fmt="rub">—</b> по 7 ЛС</span></div>
+      <div class="card"><span class="k">Остаток платежей разнесён</span><span class="v" data-draw="kpi" data-source="kpi" data-field="payments_remnant_distributed" data-row="0">—</span><span class="n">платежей, ≈ <b data-draw="kpi" data-source="kpi" data-field="remnant_distributed_rub" data-row="0" data-fmt="rub">—</b> (по прогнозу и отчётам)</span></div>
+      <div class="card"><span class="k">Код отчёта</span><span class="v"><span data-draw="kpi" data-source="kpi" data-field="code_added" data-row="0" data-fmt="plus">—</span> / <span data-draw="kpi" data-source="kpi" data-field="code_deleted" data-row="0" data-fmt="minus">—</span></span><span class="n">строк добавлено и удалено в 9 коммитах</span></div>
+    </div>
+  </section>
+
+  <section id="sep">
+    <h2 id="h-sep">Флаги на срезе 30.09 после правок кода</h2>
+    <div class="two">
+      <div class="chart" data-draw="sepchart" data-source="sep" data-field="flags" role="img" aria-label="Количество флагов BALANCE_MISMATCH на трёх отчётах за 30.09">—</div>
+      <div class="wrap">
+        <table data-source="sep" data-row-key="report">
+          <thead><tr><th data-field="cut">Срез</th><th data-field="report">Отчёт</th><th class="num" data-field="ls">ЛС</th><th class="num" data-field="flags">Флагов</th><th class="num" data-field="late">LATE_CORR.</th><th class="num" data-field="saldo_flagged_mln">Сальдо флагов, млн ₽</th></tr></thead>
+          <tbody data-draw="sepbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">Один и тот же набор данных на 30.09, три отчёта за неделю. Эффект даёт набор правок кода отчёта (платежи на дату отчёта, частично отменённые платежи, входящий кредит); вклад каждого коммита по отдельности не измерялся. Почти всё сальдо флагов приходится на несколько крупных ЛС.</p>
+  </section>
+
+  <section id="accounts">
+    <h2 id="h-accounts">14 ЛС с расхождением на срезе 30.11</h2>
+    <p class="note">Сальдо отчёта до и после пересчёта платежей. После исправления сальдо у некоторых ЛС выросло: отчёт больше не занижает долг, а показывает долг по балансу.</p>
+    <div class="wrap">
+      <table data-source="accounts" data-row-key="ls">
+        <thead><tr><th data-field="ls">ЛС</th><th data-field="status">Статус</th><th class="num" data-field="saldo_before">Сальдо до, ₽</th><th class="num" data-field="saldo_after">Сальдо после, ₽</th><th data-field="cause">Причина</th></tr></thead>
+        <tbody data-draw="accbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="migrations">
+    <h2 id="h-migrations">Пересчёт платежей по ЛС</h2>
+    <div class="two">
+      <div class="wrap">
+        <table data-source="migrations" data-row-key="ls">
+          <thead><tr><th data-field="ls">ЛС</th><th class="num" data-field="payments">Платежей</th><th class="num" data-field="pool_rub">Пул, ₽</th></tr></thead>
+          <tbody data-draw="migbody"></tbody>
+        </table>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="k">Строк типа 100 восстановлено</span><span class="v" data-draw="kpi" data-source="kpi" data-field="type100_restored" data-row="0">—</span><span class="n">в плане 2 платежа на 56 108,29 ₽ (ЛС 8), <b>backfill_invoice_payments</b> ещё не запускался</span></div>
+        <div class="card"><span class="k">Фрагментов отменённых платежей очищено</span><span class="v" data-draw="kpi" data-source="kpi" data-field="fragments_cleaned" data-row="0">—</span><span class="n">из 8 платежей на <b data-draw="kpi" data-source="kpi" data-field="fragments_total_rub" data-row="0" data-fmt="rub">—</b>, задача ASMT-3555</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="code">
+    <h2 id="h-code">Правки кода отчёта</h2>
+    <div class="wrap">
+      <table data-source="commits" data-row-key="hash">
+        <thead><tr><th data-field="hash">Коммит</th><th data-field="date">Дата</th><th data-field="title">Что</th><th class="num" data-field="added">Добавлено</th><th class="num" data-field="deleted">Удалено</th></tr></thead>
+        <tbody data-draw="combody"></tbody>
+      </table>
+    </div>
+    <p class="note">Сумма по коммитам; итогом по ветке ASMT-3502 (5 файлов) получается +689 / −38. Коммит «учитывать частично отменённые платежи» (+451 / −68, 19.10) закоммичен от имени другого автора и в сумму не включён.</p>
+  </section>
+
+  <details id="about">
+    <summary id="s-about">Что не измерялось</summary>
+    <p>Чаты до 19.10 в сохранённых сессиях отсутствуют, поэтому правки отчёта от 2 и 14.10 не засчитаны. Остальные 7 ЛС с флагом ждут действий: ЛС 8 (миграция backfill и пересчёт балансов), ЛС 9 (добавить строку в paid_invoices), пять ЛС на диагностике. Всего по отчёту: 8 чатов, около 2 658 сообщений.</p>
+  </details>
+</main>
+
+<script>
+  // Лёгкая замена API дашборда: данные берутся из соседней папки data/. Открывать через http-сервер или GitHub Pages.
+  const _draws = {};
+  window.dash = {
+    colors: ['var(--accent)'],
+    _data: {},
+    data(id) { const d = this._data[id]; return d ? { status: 'ok', data: d } : { status: 'loading', data: [] }; },
+    draw(name, fn) { (_draws[name] = _draws[name] || []).push(fn); }
+  };
+  function _run() {
+    for (const [name, fns] of Object.entries(_draws)) {
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => fns.forEach((fn) => fn(el)));
+    }
+  }
+</script>
+<script>
+  const fmtInt = new Intl.NumberFormat('ru-RU');
+  const fmtRub = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtMln = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function ok(g) { return g.status === 'ok' && Array.isArray(g.data) && g.data.length > 0; }
+  function show(v, kind) {
+    if (v === null || v === undefined || v === '') return '—';
+    const n = Number(v);
+    if (!isFinite(n)) return String(v);
+    if (kind === 'rub') return fmtRub.format(n) + ' ₽';
+    if (kind === 'mln') return fmtMln.format(n);
+    if (kind === 'plus') return '+' + fmtInt.format(n);
+    if (kind === 'minus') return '−' + fmtInt.format(n);
+    return fmtInt.format(n);
+  }
+
+  dash.draw('kpi', (el) => {
+    const g = dash.data('kpi');
+    if (!ok(g)) { el.textContent = '—'; return; }
+    el.textContent = show(g.data[0][el.dataset.field], el.dataset.fmt);
+  });
+
+  function cell(tr, text, cls) {
+    const td = document.createElement('td');
+    td.textContent = text;
+    if (cls) td.className = cls;
+    tr.appendChild(td);
+    return td;
+  }
+
+  dash.draw('sepbody', (tb) => {
+    const g = dash.data('sep');
+    if (!ok(g)) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...g.data.map((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, r.cut); cell(tr, String(r.report));
+      cell(tr, show(r.ls), 'num'); cell(tr, show(r.flags), 'num'); cell(tr, show(r.late), 'num'); cell(tr, show(r.saldo_flagged_mln, 'mln'), 'num');
+      return tr;
+    }));
+  });
+
+  dash.draw('accbody', (tb) => {
+    const g = dash.data('accounts');
+    if (!ok(g)) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...g.data.map((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, String(r.ls));
+      const st = cell(tr, '');
+      const chip = document.createElement('span');
+      chip.className = 'chip ' + (r.status === 'Исправлен' ? 'ok' : (r.status === 'Диагностика' ? 'muted' : 'warn'));
+      chip.textContent = r.status;
+      st.appendChild(chip);
+      cell(tr, show(r.saldo_before, 'rub'), 'num');
+      cell(tr, r.saldo_after === null || r.saldo_after === undefined ? '—' : show(r.saldo_after, 'rub'), 'num');
+      cell(tr, r.cause);
+      return tr;
+    }));
+  });
+
+  dash.draw('migbody', (tb) => {
+    const g = dash.data('migrations');
+    if (!ok(g)) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...g.data.map((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, String(r.ls)); cell(tr, show(r.payments), 'num'); cell(tr, show(r.pool_rub, 'rub'), 'num');
+      return tr;
+    }));
+  });
+
+  dash.draw('combody', (tb) => {
+    const g = dash.data('commits');
+    if (!ok(g)) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...g.data.map((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, String(r.hash)); cell(tr, String(r.date)); cell(tr, r.title);
+      cell(tr, '+' + fmtInt.format(Number(r.added)), 'num'); cell(tr, '−' + fmtInt.format(Number(r.deleted)), 'num');
+      return tr;
+    }));
+  });
+
+  dash.draw('sepchart', (box) => {
+    const g = dash.data('sep');
+    if (!ok(g)) { box.textContent = '—'; return; }
+    const rows = g.data.map((r) => ({ cut: String(r.cut), flags: Number(r.flags) }));
+    const W = Math.max(box.clientWidth, 260), H = 240;
+    const m = { top: 28, right: 12, bottom: 40, left: 12 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.cut)).range([m.left, W - m.right]).padding(0.35);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.flags)]).nice().range([H - m.bottom, m.top]);
+    const svg = d3.create('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Флагов: ' + rows.map((r) => r.cut + ' — ' + r.flags).join('; '));
+    svg.append('line').attr('x1', m.left).attr('x2', W - m.right).attr('y1', H - m.bottom).attr('y2', H - m.bottom).style('stroke', 'var(--cds-chart-axis)');
+    svg.selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.cut)).attr('y', (r) => y(r.flags)).attr('width', x.bandwidth())
+      .attr('height', (r) => H - m.bottom - y(r.flags)).attr('rx', 3).style('fill', dash.colors[0]);
+    svg.selectAll('text.val').data(rows).join('text').attr('class', 'val')
+      .attr('x', (r) => x(r.cut) + x.bandwidth() / 2).attr('y', (r) => y(r.flags) - 8).attr('text-anchor', 'middle').text((r) => r.flags);
+    svg.selectAll('text.lab').data(rows).join('text').attr('class', 'lab')
+      .attr('x', (r) => x(r.cut) + x.bandwidth() / 2).attr('y', H - m.bottom + 20).attr('text-anchor', 'middle').text((r) => r.cut);
+    box.replaceChildren(svg.node());
+  });
+</script>
+
+<script>
+  Promise.all(['kpi', 'sep', 'accounts', 'commits', 'migrations'].map((id) =>
+    fetch('data/' + id + '.json').then((r) => r.json()).then((rows) => { dash._data[id] = rows; })
+  )).then(() => { _run(); window.addEventListener('resize', _run); })
+    .catch((e) => { document.getElementById('top').insertAdjacentText('afterbegin', 'Не удалось загрузить data/*.json: ' + e + '. Откройте страницу через http-сервер.'); });
+</script>
+</div>
+</body>
+</html>
