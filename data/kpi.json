@@ -23,6 +23,17 @@
   "code_added": 1417,
   "code_deleted": 310,
   "chats": 8,
-  "messages": 2658
+  "messages": 2658,
+  "cleared_saldo_sep_mln": 1004.69,
+  "cleared_saldo_nov_mln": 2.04,
+  "cleared_saldo_total_mln": 1006.73,
+  "sep_total_saldo_drop_mln": 239.88,
+  "sep_total_saldo_before_mln": 15202.76,
+  "sep_total_saldo_after_mln": 14962.88,
+  "sep_biggest_drop_mln": 170.63,
+  "sep_cleared_left_report": 92,
+  "pdz_nov_before": 2024369.19,
+  "pdz_nov_after": 194864.35,
+  "pdz_nov_removed": 1829504.84
  }
 ]
